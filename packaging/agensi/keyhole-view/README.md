@@ -1,0 +1,48 @@
+# keyhole-view
+
+See exactly what your coding agent did. keyhole-view turns a finished Claude Code or
+Codex CLI session into one offline HTML page: every prompt, thinking block, tool call
+and tool result, in order, with a text filter and per-kind toggles.
+
+Useful when a long session went sideways and the terminal scrollback is gone, when you
+want to know what a tool really returned to the model, or when you review work an agent
+did while you were away.
+
+## Requirements
+
+- python3. Standard library only: nothing to install, no network requests.
+- Claude Code or Codex CLI sessions on the same machine (their local JSONL journals:
+  `~/.claude/projects/` and `~/.codex/sessions/`). Other agents' transcripts are not read.
+
+## Install
+
+Unzip so that the `keyhole-view` folder sits in your agent's skills folder:
+
+- Claude Code: `~/.claude/skills/keyhole-view/` (or `.claude/skills/` in a repository)
+- Codex CLI: `~/.codex/skills/keyhole-view/`
+
+Start a new session, then ask: "show me my last session", or "list my recent sessions
+in this repo".
+
+## Run it yourself
+
+~~~bash
+python3 ~/.claude/skills/keyhole-view/tools/view.py --project . --list
+python3 ~/.claude/skills/keyhole-view/tools/view.py --project . -n 1 --open
+python3 ~/.claude/skills/keyhole-view/tools/view.py --serve --project .   # picker in the browser
+~~~
+
+## Privacy
+
+Everything stays on your machine. The page holds the full text of the session, including
+any secret that appeared in tool output, so treat it like the transcript itself: do not
+upload or commit it. `--serve` starts a read-only server bound to 127.0.0.1.
+
+## Part of keyhole
+
+This skill is the session reader from [keyhole](https://github.com/stomashevsky/keyhole),
+an open-source Claude Code and Codex plugin that also narrows oversized tool output
+before it enters the context and measures where a session's tokens went. Install the
+plugin for the hooks; this skill is the part that works on its own.
+
+MIT licensed. See LICENSE.
