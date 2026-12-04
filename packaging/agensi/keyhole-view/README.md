@@ -38,6 +38,12 @@ Everything stays on your machine. The page holds the full text of the session, i
 any secret that appeared in tool output, so treat it like the transcript itself: do not
 upload or commit it. `--serve` starts a read-only server bound to 127.0.0.1.
 
+## Need the numbers too
+
+keyhole-audit, also on Agensi, adds a per-tool report: how much text each tool and
+command put into the context, the usage the host recorded, and the calls that returned
+unbounded output. It includes this viewer.
+
 ## Part of keyhole
 
 This skill is the session reader from [keyhole](https://github.com/stomashevsky/keyhole),
