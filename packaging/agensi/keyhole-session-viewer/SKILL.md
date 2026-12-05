@@ -1,13 +1,14 @@
 ---
-name: keyhole-view
-description: "Read a finished Claude Code or Codex CLI session back as a local HTML timeline: prompts, thinking, tool calls and their output. Use when investigating what an agent actually did, or what it was actually shown."
+name: keyhole-session-viewer
+description: "View a finished Claude Code or Codex CLI session as a local HTML timeline: prompts, thinking, tool calls and their output, searchable and offline. Use when reviewing session history, debugging what an agent actually did, or checking what it was actually shown."
 license: MIT
 compatibility: "Needs python3 (standard library only, no network). Reads Claude Code and Codex CLI session journals on the same machine."
 version: 0.6.3
-summary: "See exactly what your coding agent did: any Claude Code or Codex session as a searchable, offline HTML timeline."
-tags: [claude-code, codex, debugging, observability, transcripts]
-keywords: [session viewer, transcript viewer, jsonl, agent debugging, tool calls, context window]
+summary: "Session history viewer for Claude Code and Codex: any past session as a searchable, offline HTML timeline of prompts, tool calls and results."
+tags: [claude-code, codex, session-viewer, session-history, transcripts, debugging]
+keywords: [session viewer, session history, transcript viewer, conversation history, chat history, jsonl viewer, agent debugging, tool calls]
 use_cases:
+  - "Browse your Claude Code and Codex session history in the browser"
   - "Find where a long session went wrong by reading every prompt, tool call and result in order"
   - "Check what a tool actually returned to the model, not what the terminal showed"
   - "Review an overnight or delegated session without scrolling a terminal"

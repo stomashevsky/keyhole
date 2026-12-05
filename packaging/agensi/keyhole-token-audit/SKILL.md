@@ -1,17 +1,18 @@
 ---
-name: keyhole-audit
-description: "Find where a Claude Code or Codex CLI session's context went: estimated tokens per tool, recorded usage, oversized results, and a local HTML timeline of any session. Use when a session got expensive or slow, when the context fills up too fast, or when investigating what an agent actually did or was shown."
+name: keyhole-token-audit
+description: "Audit token usage in Claude Code and Codex CLI sessions: estimated tokens per tool and command, recorded usage, calls that returned oversized output, and a local HTML timeline of any session. Use when a session got expensive or slow, the context window fills up too fast, the person wants to reduce token usage, or to see what an agent actually did or was shown."
 license: MIT
 compatibility: "Needs python3 (standard library only, no network). Reads Claude Code and Codex CLI session journals on the same machine."
 version: 0.6.3
-summary: "Token and context audit for Claude Code and Codex: which tools fill your context, which calls returned oversized output, and any session as an offline timeline."
-tags: [claude-code, codex, token-usage, cost, debugging, observability]
-keywords: [token usage, context window, claude code cost, tool output, session viewer, transcript, jsonl]
+summary: "Find out why Claude Code or Codex burns through tokens: usage per tool and command, oversized outputs, and any session as an offline timeline."
+tags: [claude-code, codex, token-usage, token-optimization, context-window, cost, debugging]
+keywords: [token usage, reduce tokens, save tokens, context window, claude code cost, claude code usage, codex usage, tool output, session viewer]
 use_cases:
-  - "Find which tools and commands fill the context window in your longest sessions"
-  - "Count the file reads, shell commands and screenshots that returned unbounded output"
-  - "Compare recorded usage of Claude Code and Codex sessions in one repository"
-  - "Read a session back as a timeline to see exactly what the agent was shown"
+  - "Find out why Claude Code or Codex burns through tokens in long sessions"
+  - "See which tools and commands fill the context window, and by how much"
+  - "Catch whole-file reads, grep dumps and unscaled screenshots that waste context"
+  - "Compare token usage of Claude Code and Codex sessions in one repository"
+  - "Open the costliest session as a timeline to see exactly what the agent was shown"
 docs_url: https://github.com/stomashevsky/keyhole
 ---
 

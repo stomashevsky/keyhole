@@ -1,10 +1,10 @@
-# keyhole-audit
+# keyhole-token-audit
 
-Find out where your coding agent's context goes. keyhole-audit reads the local session
-journals of Claude Code and Codex CLI and tells you, per tool and per command, how much
-text each one poured into the conversation, what the host recorded as usage, and which
-calls returned unbounded output. Then it opens any session as an offline HTML timeline so
-you can see exactly what the agent was shown.
+Find out where your Claude Code and Codex tokens go. keyhole-token-audit reads the local
+session journals of Claude Code and Codex CLI and tells you, per tool and per command, how
+much text each one poured into the conversation, what the host recorded as usage, and
+which calls returned unbounded output. Then it opens any session as an offline HTML
+timeline so you can see exactly what the agent was shown.
 
 ## What you get
 
@@ -27,18 +27,18 @@ Ask your agent "where did the context go in this repo?" or "show me my last sess
 
 ## Install
 
-Unzip so that the `keyhole-audit` folder sits in your agent's skills folder:
+Unzip so that the `keyhole-token-audit` folder sits in your agent's skills folder:
 
-- Claude Code: `~/.claude/skills/keyhole-audit/` (or `.claude/skills/` in a repository)
-- Codex CLI: `~/.codex/skills/keyhole-audit/`
+- Claude Code: `~/.claude/skills/keyhole-token-audit/` (or `.claude/skills/` in a repository)
+- Codex CLI: `~/.codex/skills/keyhole-token-audit/`
 
 Start a new session for the agent to pick it up.
 
 ## Run it yourself
 
 ~~~bash
-python3 ~/.claude/skills/keyhole-audit/tools/report.py --project . --agent both
-python3 ~/.claude/skills/keyhole-audit/tools/view.py --project . --largest -n 1 --open
+python3 ~/.claude/skills/keyhole-token-audit/tools/report.py --project . --agent both
+python3 ~/.claude/skills/keyhole-token-audit/tools/view.py --project . --largest -n 1 --open
 ~~~
 
 ## Honest numbers
@@ -51,7 +51,8 @@ narrower one, which costs something too. The report says so in its own output.
 
 Everything stays on your machine. Reports hold sizes and tool names, not transcript text.
 The timeline holds the full text of the session, including any secret that appeared in
-tool output, so treat it like the transcript itself. `--serve` starts a read-only server bound to 127.0.0.1. The
-skill installs no hook: `hooks/guard.py` is imported by the report to replay its limits.
+tool output, so treat it like the transcript itself. `--serve` starts a read-only server
+bound to 127.0.0.1. The skill installs no hook: `hooks/guard.py` is imported by the report
+to replay its limits.
 
 By the author of [keyhole](https://github.com/stomashevsky/keyhole). MIT licensed.

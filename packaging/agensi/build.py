@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Build keyhole's standalone skills as ZIPs for skill marketplaces such as Agensi.
 
-keyhole-view is the session reader alone. keyhole-audit adds the per-tool report, which
-imports the guard to replay its limits; no hook is installed. Each skill's SKILL.md and
-README.md live in a folder next to this script. The code is copied unchanged from the
-plugin, so a package never drifts from what the plugin ships, and the version comes from
-the plugin manifest. Each ZIP holds one folder named after the skill, SKILL.md at its root.
-Before writing, a smoke test unpacks each ZIP and runs its scripts on a small session.
+keyhole-session-viewer is the session reader alone. keyhole-token-audit adds the per-tool
+report, which imports the guard to replay its limits; no hook is installed. Each skill's
+SKILL.md and README.md live in a folder next to this script. The code is copied unchanged
+from the plugin, so a package never drifts from what the plugin ships, and the version
+comes from the plugin manifest. Each ZIP holds one folder named after the skill, SKILL.md
+at its root. Before writing, a smoke test unpacks each ZIP and runs its scripts on a small
+session.
 
     python3 packaging/agensi/build.py        # writes dist/<skill>-<version>.zip
 """
@@ -26,8 +27,8 @@ PLUGIN = REPO / "plugins/keyhole"
 # Plugin files each skill carries, at the same relative paths: the scripts find
 # common.py, transcripts.py and hooks/ one level up from tools/, as in the plugin.
 SKILLS = {
-    "keyhole-view": ["common.py", "transcripts.py", "tools/view.py"],
-    "keyhole-audit": ["common.py", "transcripts.py", "keyhole.default.json",
+    "keyhole-session-viewer": ["common.py", "transcripts.py", "tools/view.py"],
+    "keyhole-token-audit": ["common.py", "transcripts.py", "keyhole.default.json",
                       "hooks/guard.py", "tools/report.py", "tools/view.py"],
 }
 LIMIT_FILES, LIMIT_BYTES = 100, 5 * 1024 * 1024  # Agensi's upload limits
